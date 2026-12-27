@@ -54,6 +54,10 @@ plane, vault service, or training pipeline exists yet.
   workspaces, promotion gate, copy-in import, separate training gate,
   conflict-fork-preserving sync, exclusive clipboard/device leases.
 - `examples/`: proof-tier Debian+Debian and Debian+Android configs.
+- `profiles/arm64/`: concrete ARM64 host profiles (Debian+Debian proof,
+  Debian+Android product) with `dual_os/arm64_profile.py` validation:
+  ARM64 host and guests only, ordinary KVM only, sharing off, and a
+  boot-evidence gate. ARM64 boot is UNVERIFIED: no hardware run.
 
 Run the tests (Python 3.10+, standard library only):
 
@@ -65,6 +69,9 @@ python3 -m unittest discover -s tests -v
 
 Proven by the test suite in this repository (model level):
 
+- Both ARM64 profiles validate against the contract; x86_64 host,
+  amd64 guest, emulation hypervisor, sharing-on, and evidence-free
+  verified-boot claims are rejected.
 - Both example configs validate; malformed configs are rejected,
   including shared workspaces, KVM architecture mismatch, ambient vault
   access, and saleable-kit claims without IOMMU/SMMU.
